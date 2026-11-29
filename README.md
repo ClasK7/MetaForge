@@ -116,6 +116,7 @@ Para ejecutar MetaForge necesitas **Git**, **Python 3.10 o superior** y **ExifTo
 ## Limitaciones conocidas
 
 * **Archivos PDF:** ExifTool aplica actualizaciones incrementales al limpiar o editar archivos PDF; los metadatos anteriores se ocultan en lectores estándar pero pueden seguir recuperables dentro del binario. MetaForge muestra una franja fija de advertencia y solicita confirmación explícita al limpiar un PDF. Para una purga irreversible se requiere re-exportar o linealizar el PDF con una herramienta dedicada (como `qpdf`).
+
 * **Documentos Office (`.docx`, `.xlsx`, `.pptx`):** La limpieza total purga `docProps/core.xml` (incluyendo `CreateDate`, `ModifyDate` y `LastPrinted`), `docProps/app.xml`, vacía `docProps/custom.xml` dejando un `<Properties/>` válido y limpia caracteres Unicode invisibles en el texto del documento. Los metadatos del sistema de archivos (`File:*`), miniaturas (`docProps/thumbnail.*`), comentarios y control de cambios no se modifican.
 
 ## Pruebas automatizadas y diagnóstico
